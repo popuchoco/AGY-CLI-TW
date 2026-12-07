@@ -136,6 +136,12 @@ public static class AgyPtyProxy
         new KeyValuePair<string,string>("Color Scheme     Terminal", "色彩方案           終端機"),
         new KeyValuePair<string,string>("Color Scheme     Light", "色彩方案          淺色"),
         new KeyValuePair<string,string>("Color Scheme     Dark", "色彩方案         深色"),
+        new KeyValuePair<string,string>("colorblind-friendly light", "色盲友善淺色"),
+        new KeyValuePair<string,string>("colorblind-friendly dark", "色盲友善深色"),
+        new KeyValuePair<string,string>("solarized light", "Solarized 淺色"),
+        new KeyValuePair<string,string>("solarized dark", "Solarized 深色"),
+        new KeyValuePair<string,string>("dark (current)", "深色（目前）"),
+        new KeyValuePair<string,string>("tokyo night", "東京夜色"),
         new KeyValuePair<string,string>("Follows the terminal's background: draws with Color Scheme     Light while it is light and Color Scheme     Dark while it is dark, and switches when the terminal's theme does.", "依終端機背景切換：背景為淺色時使用淺色主題，背景為深色時使用深色主題，並隨終端機主題自動切換。"),
         new KeyValuePair<string,string>("The scheme to draw with while the terminal's background is dark: a dark scheme, or terminal for the terminal's own colors.", "終端機背景為深色時使用的主題：深色主題，或使用終端機本身的色彩。"),
         new KeyValuePair<string,string>("The scheme to draw with while the terminal's background is light: a light scheme, or terminal for the terminal's own colors.", "終端機背景為淺色時使用的主題：淺色主題，或使用終端機本身的色彩。"),
@@ -145,6 +151,17 @@ public static class AgyPtyProxy
         new KeyValuePair<string,string>("Select the CLI color scheme", "選擇 CLI 色彩方案"),
         new KeyValuePair<string,string>("Unknown color scheme %q (available: %s)", "未知色彩方案 %q（可用選項：%s）"),
         new KeyValuePair<string,string>("Exited /theme command", "已結束 /theme 指令"),
+        new KeyValuePair<string,string>("> you: add a greeting function", "> 你：新增問候函式"),
+        new KeyValuePair<string,string>("Here's the change:", "變更內容如下："),
+        new KeyValuePair<string,string>("Thought Process", "思考過程"),
+        new KeyValuePair<string,string>("I need to add a greeting function. I'll use fmt.Printf.", "我需要新增問候函式。我會使用 fmt.Printf。"),
+        new KeyValuePair<string,string>("tool: write_file main.go", "工具：write_file main.go"),
+        new KeyValuePair<string,string>("task: Implementing greeting", "工作：正在實作問候函式"),
+        new KeyValuePair<string,string>("error: compilation failed", "錯誤：編譯失敗"),
+        new KeyValuePair<string,string>("warning: deprecation warning", "警告：棄用警告"),
+        new KeyValuePair<string,string>("link: file:///path/to/main.go", "連結：file:///path/to/main.go"),
+        new KeyValuePair<string,string>("accent: highlighted text", "強調：反白文字"),
+        new KeyValuePair<string,string>("dim: press Enter to continue", "提示：按 Enter 繼續"),
         // Voice dictation /record UI strings present in CLI 1.5.24+.
         new KeyValuePair<string,string>("Connecting...", "連線中…"),
         new KeyValuePair<string,string>("Recording", "錄音中"),
@@ -175,6 +192,84 @@ public static class AgyPtyProxy
         new KeyValuePair<string,string>("Setup Script", "設定指令碼"),
         new KeyValuePair<string,string>("Clear script", "清除指令碼"),
         new KeyValuePair<string,string>("Project Name", "專案名稱"),
+        // CLI 1.5.20+ /config list and grouped sub-pages, observed in 1.5.25.
+        new KeyValuePair<string,string>("Search:", "搜尋："),
+        new KeyValuePair<string,string>("Agent Mode", "代理模式"),
+        new KeyValuePair<string,string>("Animation Speed", "動畫速度"),
+        new KeyValuePair<string,string>("Artifact Review", "產物審查"),
+        new KeyValuePair<string,string>("Conversation Picker Grouping", "對話選擇器分組"),
+        new KeyValuePair<string,string>("Copy on Select", "選取時複製"),
+        new KeyValuePair<string,string>("Editor", "編輯器"),
+        new KeyValuePair<string,string>("Enable Telemetry", "啟用遙測"),
+        new KeyValuePair<string,string>("Non-Workspace Access", "非工作區存取"),
+        new KeyValuePair<string,string>("Notifications", "通知"),
+        new KeyValuePair<string,string>("Queued Messages", "佇列訊息"),
+        new KeyValuePair<string,string>("Rendering Mode", "顯示模式"),
+        new KeyValuePair<string,string>("Seasonal Themes", "季節主題"),
+        new KeyValuePair<string,string>("Show Active Tasks", "顯示進行中工作"),
+        new KeyValuePair<string,string>("Show Feedback Survey", "顯示意見調查"),
+        new KeyValuePair<string,string>("Show Tips", "顯示提示"),
+        new KeyValuePair<string,string>("Tool Permission", "工具權限"),
+        new KeyValuePair<string,string>("Use AI Credits", "使用 AI 點數"),
+        new KeyValuePair<string,string>("Verbosity", "詳細程度"),
+        new KeyValuePair<string,string>("Mode", "模式"),
+        new KeyValuePair<string,string>("auto ($EDITOR)", "自動（$EDITOR）"),
+        new KeyValuePair<string,string>("auto · default", "自動 · 預設"),
+        new KeyValuePair<string,string>("default (current)", "預設（目前）"),
+        new KeyValuePair<string,string>("native terminal (inline)", "原生終端機（行內）"),
+        new KeyValuePair<string,string>("Speed of the running Light animation", "進度燈號動畫的速度。"),
+        new KeyValuePair<string,string>("Speed of the running light animation", "進度燈號動畫的速度。"),
+        new KeyValuePair<string,string>("Preferred editor for viewing artifacts", "檢視產物時使用的偏好編輯器。"),
+        new KeyValuePair<string,string>("Full screen: flicker-free long chats (Shift/Option for native selection).", "全螢幕：長對話不閃爍（使用 Shift/Option 原生選取）。"),
+        new KeyValuePair<string,string>("Native Terminal: preserves Terminal behavior, but may flicker or truncate.", "原生終端機：保留終端機原本行為，但可能閃爍或截斷。"),
+        new KeyValuePair<string,string>("⚠ Terminal \"dumb\" does not support alt screen", "⚠「dumb」終端機不支援替代螢幕。"),
+        new KeyValuePair<string,string>("Configure how you edit the prompt (default or vim)", "設定提示詞的編輯方式（預設或 Vim）"),
+        new KeyValuePair<string,string>("Configure live voice calls and dictation (/voice).", "設定即時語音通話與聽寫（/voice）。"),
+        new KeyValuePair<string,string>("What /voice alone starts. On dictation, the other Voice Mode settings are hidden; /voice live still starts a call.", "單獨執行 /voice 時啟動的模式。使用聽寫時，其餘語音模式設定會隱藏；仍可用 /voice live 啟動通話。"),
+        new KeyValuePair<string,string>("How the /resume picker organizes conversations. Press ctrl+f in the picker to switch view for one session without changing this.", "設定 /resume 選擇器的對話排列方式。可在選擇器中按 Ctrl+F，為單一工作階段切換檢視而不變更此設定。"),
+        new KeyValuePair<string,string>("Configure when follow-up messages are sent.", "設定後續訊息的傳送時機。"),
+        new KeyValuePair<string,string>("Controls whether Terminal commands require your approval before running.", "控制終端機指令執行前是否需要你的核准。"),
+        new KeyValuePair<string,string>("Use your AI credits for model calls once your plan's quota runs out", "方案配額用盡後，使用 AI 點數進行模型呼叫。"),
+        new KeyValuePair<string,string>("Controls how much detail is shown for the agent's tool calls, commands, and thoughts.", "控制代理工具呼叫、指令與思考內容的詳細程度。"),
+        new KeyValuePair<string,string>("Specifies Agent's behavior when asking for review on artifacts. 'always proceeds': Agent never asks (maximizes autonomy, risk of unsafe content). 'agent decides': Agent decides based on complexity. 'asks for review': Agent always asks for review.", "決定代理要求審查產物時的行為。「一律繼續」：代理不會詢問（自主性最高，但可能增加不安全內容風險）。「由代理決定」：依複雜程度判斷。「要求審查」：代理一律先徵求審查。"),
+        new KeyValuePair<string,string>("When enabled, releasing a mouse text selection copies it to the system clipboard. Only active in alt-screen mode. When disabled, the artifact viewer uses native terminal selection instead. Selections inside the focused prompt stay highlighted for editing (Ctrl+C to copy, Ctrl+X to cut) without auto-copying on release.", "啟用時，放開滑鼠選取後會複製內容到系統剪貼簿。僅在替代螢幕模式中生效；停用時，產物檢視器改用原生終端機選取。提示框內的選取內容會保留反白供編輯（Ctrl+C 複製、Ctrl+X 剪下），放開滑鼠時不會自動複製。"),
+        new KeyValuePair<string,string>("artifacts", "產物"),
+        new KeyValuePair<string,string>("tifacts", "產物"),
+        new KeyValuePair<string,string>("copying on release.", "複製。"),
+        new KeyValuePair<string,string>("thoughts.", "思考內容的詳細程度。"),
+        new KeyValuePair<string,string>("performance", "效能"),
+        new KeyValuePair<string,string>("features", "功能"),
+        new KeyValuePair<string,string>("event is on. Your choice lasts until the event ends.", "此選擇會維持至活動結束。"),
+        new KeyValuePair<string,string>("switch view for one session without changing this.", "切換單一工作階段的檢視，且不會變更此設定。"),
+        new KeyValuePair<string,string>("⚠ terminal \"dumb\" does not support alt screen", "⚠「dumb」終端機不支援替代螢幕。"),
+        new KeyValuePair<string,string>("When toggled on, Antigravity CLI collects usage data to help Google enhance performance and features", "啟用時，Antigravity CLI 會收集使用資料，協助 Google 改善效能與功能。"),
+        new KeyValuePair<string,string>("Bell + desktop notification on tool confirmation and agent completion", "工具確認與代理工作完成時，以提示音及桌面通知提醒。"),
+        new KeyValuePair<string,string>("Allow agent to access files outside workspace directories", "允許代理存取工作區目錄以外的檔案。"),
+        new KeyValuePair<string,string>("Show seasonal touches, such as a themed banner and spinner, while a seasonal event is on. Your choice lasts until the event ends.", "季節活動期間顯示主題橫幅與載入動畫等季節元素；此選擇會維持至活動結束。"),
+        new KeyValuePair<string,string>("Show active subagents and background tasks below the input box", "在輸入框下方顯示作用中的子代理與背景工作。"),
+        new KeyValuePair<string,string>("Show feedback survey", "顯示意見調查。"),
+        new KeyValuePair<string,string>("Show helpful tips while the agent is generating", "代理產生回覆時顯示實用提示。"),
+        new KeyValuePair<string,string>("Controls whether terminal commands require your approval before running.", "控制終端機指令執行前是否需要你的核准。"),
+        new KeyValuePair<string,string>("Native terminal: preserves terminal behavior, but may flicker or truncate.", "原生終端機：保留終端機原本行為，但可能閃爍或截斷。"),
+        new KeyValuePair<string,string>("Exited /config command", "已結束 /config 指令"),
+        new KeyValuePair<string,string>("Warning:", "警告："),
+        new KeyValuePair<string,string>("'auto' mode unavailable:", "「自動」模式無法使用："),
+        new KeyValuePair<string,string>("sandboxing on Windows requires", "Windows 沙箱功能需要"),
+        new KeyValuePair<string,string>("process security environments are not supported", "不支援處理程序安全性環境"),
+        new KeyValuePair<string,string>("24H2 or later", "24H2 或更新版本"),
+        new KeyValuePair<string,string>("with the August 2026 or later update", "並安裝 2026 年 8 月或更新版本"),
+        new KeyValuePair<string,string>("process security", "處理程序安全性"),
+        new KeyValuePair<string,string>("environments are not supported", "環境不受支援"),
+        new KeyValuePair<string,string>("file edits", "檔案編輯"),
+        new KeyValuePair<string,string>("prompt for commands", "執行指令前會先詢問"),
+        new KeyValuePair<string,string>("The specified module could not be found.", "找不到指定的模組。"),
+        new KeyValuePair<string,string>("'default': standard behavior.", "「預設」：標準行為。"),
+        new KeyValuePair<string,string>("'accept-edits': auto-approve file edits, prompt for commands.", "「accept-edits」：自動核准檔案編輯，執行指令前仍會提示。"),
+        new KeyValuePair<string,string>("for commands.", ""),
+        new KeyValuePair<string,string>("'plan': research and plan without making changes", "「plan」：先研究並擬定計畫，不會變更檔案。"),
+        new KeyValuePair<string,string>("proceeds': Agent never asks", "：「一律繼續」：代理不會詢問"),
+        new KeyValuePair<string,string>("auto-approve", "自動核准"),
+        new KeyValuePair<string,string>("auto-copying", "自動複製"),
         new KeyValuePair<string,string>("Exit and fix manually", "離開並手動修正"),
         new KeyValuePair<string,string>("Continue with defaults this session", "本工作階段使用預設值繼續"),
         new KeyValuePair<string,string>("Overwrite the file with defaults", "以預設值覆寫檔案"),
@@ -227,7 +322,7 @@ public static class AgyPtyProxy
         new KeyValuePair<string,string>("[1-18 of 27 items]", "[第 1–18 項，共 27 項]"),
         new KeyValuePair<string,string>("Switch View", "切換檢視"),
         new KeyValuePair<string,string>("? for shortcuts", "? 查看快速鍵"),
-        new KeyValuePair<string,string>("Auto is now the default agent mode", "Auto 現為預設代理模式"),
+        new KeyValuePair<string,string>("Auto is now the default agent mode", "自動模式現為預設代理模式"),
         new KeyValuePair<string,string>("Press Shift+Tab to switch agent modes, or change Agent Mode in /config.", "按 Shift+Tab 切換代理模式，或在 /config 變更代理模式。"),
         new KeyValuePair<string,string>("esc to dismiss", "按 Esc 關閉提示"),
         new KeyValuePair<string,string>("Esc to dismiss", "按 Esc 關閉提示"),
@@ -300,8 +395,40 @@ public static class AgyPtyProxy
     // they reach ConPTY. Translate these visible row prefixes as a fallback when
     // the complete source string is no longer present in the output stream.
     static readonly KeyValuePair<string,string>[] TruncatedRowMaps = new [] {
+        new KeyValuePair<string,string>("Speed of the running light animation", "進度燈號動畫的速度。"),
+        new KeyValuePair<string,string>("Preferred editor for viewing artifacts", "檢視產物時使用的偏好編輯器。"),
+        new KeyValuePair<string,string>("Specifies Agent's behavior when asking for review on 產物.", "設定代理審查產物時的行為。"),
+        new KeyValuePair<string,string>("Specifies Agent's behavior when asking for review on artifacts.", "設定代理審查產物時的行為。"),
+        new KeyValuePair<string,string>("'always proceeds': Agent never asks", "「一律繼續」：代理不會詢問"),
+        new KeyValuePair<string,string>("(maximizes autonomy, risk of unsafe content).", "（自主性最高，但風險較高）。"),
+        new KeyValuePair<string,string>("'agent decides': Agent decides based on complexity.", "「由代理決定」：依複雜程度判斷。"),
+        new KeyValuePair<string,string>("'asks for review': Agent always", "「要求審查」：代理一律先徵求審查"),
+        new KeyValuePair<string,string>("always 要求審查.", "一律先徵求審查。"),
+        new KeyValuePair<string,string>("Controls whether terminal commands require your approval", "控制終端機指令執行前是否需要你的核准。"),
+        new KeyValuePair<string,string>("Controls how much detail is shown for the agent's tool calls, commands", "控制代理工具呼叫、指令與"),
+        new KeyValuePair<string,string>("Show active subagents", "在輸入框下方顯示作用中的子代理與背景工作。"),
+        new KeyValuePair<string,string>("Show feedback survey", "顯示意見調查。"),
+        new KeyValuePair<string,string>("Show helpful tips while the agent is generating", "代理產生回覆時顯示實用提示。"),
+        new KeyValuePair<string,string>("Show seasonal touches, such as a themed banner", "季節活動期間顯示主題橫幅與載入動畫等季節元素。"),
+        new KeyValuePair<string,string>("Native terminal: preserves terminal behavior", "原生終端機：保留終端機原本行為，但可能閃爍或截斷。"),
+        new KeyValuePair<string,string>("Bell + desktop notification on tool confirmation", "工具確認與代理工作完成時，以提示音及桌面通知提醒。"),
+        new KeyValuePair<string,string>("Allow agent to access files outside workspace", "允許代理存取工作區目錄以外的檔案。"),
+        new KeyValuePair<string,string>("When toggled on, Antigravity CLI collects usage data", "啟用時，Antigravity CLI 會收集使用資料，協助 Google 改善"),
+        new KeyValuePair<string,string>("switch view for one session without changing this.", "切換單一工作階段的檢視，且不會變更此設定。"),
         new KeyValuePair<string,string>("Ask a side question without interrupting", "在不中斷目前工作的情況下提出旁支問題"),
+        new KeyValuePair<string,string>("Press ctrl+f in the picker to switch view", "在選擇器中按 Ctrl+F 切換檢視…"),
+        new KeyValuePair<string,string>("When enabled, releasing a mouse text selection copies it to the system", "啟用時，放開滑鼠選取會複製到剪貼簿；停用時採用終端機原生選取；提示框內可用 Ctrl+C／Ctrl+X 編輯。"),
+        new KeyValuePair<string,string>("clipboard. Only active in alt-screen mode.", "剪貼簿。僅在替代螢幕模式下生效…"),
+        new KeyValuePair<string,string>("When disabled, the artifact viewer", "停用時，產物檢視器…"),
+        new KeyValuePair<string,string>("uses native terminal selection instead.", "改用原生終端機選取。"),
+        new KeyValuePair<string,string>("Selections inside the focused prompt", "提示框內的選取內容…"),
+        new KeyValuePair<string,string>("stay highlighted for editing", "編輯時會保留反白…"),
+        new KeyValuePair<string,string>("without auto-copying on release.", "放開時不會自動複製。"),
+        new KeyValuePair<string,string>("'accept-edits': auto-approve", "「accept-edits」：自動核准檔案編輯，執行指令前會先詢問。"),
+        new KeyValuePair<string,string>("'accept-edits': 自動核准 檔案編輯, prompt", "「accept-edits」：自動核准檔案編輯，執行指令前會先詢問。"),
+        new KeyValuePair<string,string>("'plan': research and plan", "「plan」：先研究並擬定計畫，不會變更檔案。"),
         new KeyValuePair<string,string>("Talk with the agent by voice", "以語音與代理交談或聽寫提示…"),
+        new KeyValuePair<string,string>("How the /resume picker organizes conversations.", "設定 /resume 選擇器的對話排列；按 Ctrl+F 可切換單一工作階段檢視。"),
         new KeyValuePair<string,string>("Search code in the workspace", "搜尋工作區程式碼（用法：/codesearch <query>）"),
         new KeyValuePair<string,string>("Copy the last planner response to the clip", "複製最後一則規劃回覆到剪貼簿…"),
         new KeyValuePair<string,string>("Submit qualitative feedback to improve the", "提交意見回饋以協助改善代理"),
@@ -326,6 +453,7 @@ public static class AgyPtyProxy
         { "Navigate", "導覽" }, { "Undo", "復原" }, { "Redo", "重做" },
         { "Exit", "結束" }, { "Go to top", "移至頂端" }, { "Close", "關閉" },
         { "Keyboard:", "鍵盤：" }, { "Confirm", "確認" },
+        { "terminal", "終端機" }, { "light", "淺色" }, { "dark", "深色" },
         { "Settings", "設定" }, { "Voice", "語音" },
         { "Auto", "自動" }, { "Default", "預設" },
         { "Insert First", "先進入插入模式" },
@@ -371,7 +499,34 @@ public static class AgyPtyProxy
             value = Regex.Replace(value, @"\btab\b", "Tab");
             value = Regex.Replace(value, @"\besc\b", "Esc");
             value = Regex.Replace(value, @"\bto cancel\b", "取消");
+            value = Regex.Replace(value, @"\bSave\b", "儲存");
+            value = Regex.Replace(value, @"\bCancel\b", "取消");
+            value = Regex.Replace(value, @"\bChange\b", "變更");
+            value = Regex.Replace(value, @"\bBack\b", "返回");
+            value = Regex.Replace(value, @"\bOpen\b", "開啟");
+            value = Regex.Replace(value, @"\bdefault\b", "預設");
+            value = Regex.Replace(value, @"\bauto\b(?!-)", "自動");
+            value = Regex.Replace(value, @"\bmedium\b", "中等");
+            value = Regex.Replace(value, @"\bnone\b", "無");
+            value = Regex.Replace(value, @"\basks for review\b", "要求審查");
+            value = Regex.Replace(value, @"\balways proceeds\b", "一律繼續");
+            value = Regex.Replace(value, @"\balways\b", "一律");
+            value = Regex.Replace(value, @"一律[ \t]+要求審查", "一律要求審查");
+            value = Regex.Replace(value, @"\bagent decides\b", "由代理決定");
+            value = Regex.Replace(value, @"\bQueue\b", "佇列");
+            value = Regex.Replace(value, @"\brequest-review\b", "要求審查");
+            value = Regex.Replace(value, @"\b(native|inline)\b", m => m.Value == "native" ? "原生" : "行內");
+            value = Regex.Replace(value, @"\bvim\b", "Vim");
+            value = Regex.Replace(value, @"\bterminal's\b", "終端機的");
+            value = Regex.Replace(value, @"\bterminal\b", "終端機");
+            value = Regex.Replace(value, @"\blight\b", "淺色");
+            value = Regex.Replace(value, @"\bdark\b", "深色");
+            value = Regex.Replace(value, @"(?m)([ \t]{2,})on\b(?=\s*$)", "$1開啟");
+            value = Regex.Replace(value, @"(?m)([ \t]{2,})off\b(?=\s*$)", "$1關閉");
+            value = Regex.Replace(value, @"(?m)([ \t]+)(terminal|light|dark)([ \t]*)$", m => m.Groups[1].Value + (m.Groups[2].Value == "terminal" ? "終端機" : m.Groups[2].Value == "light" ? "淺色" : "深色") + m.Groups[3].Value);
+            value = Regex.Replace(value, @"(?m)^(?<indent>[ \t]*>?[ \t]*)(?<label>terminal|light|dark)(?<padding>[ \t]*)$", m => m.Groups["indent"].Value + (m.Groups["label"].Value == "terminal" ? "終端機" : m.Groups["label"].Value == "light" ? "淺色" : "深色") + m.Groups["padding"].Value);
             value = Regex.Replace(value, @"\band\b", "並");
+            value = Regex.Replace(value, @"效能\s+並\s+功能", "效能與功能。");
             value = Regex.Replace(value, @"\[(\d+)-(\d+) of (\d+) items\]", "[第 $1–$2 項，共 $3 項]");
             string trimmed = value.Trim();
             string translatedLabel;

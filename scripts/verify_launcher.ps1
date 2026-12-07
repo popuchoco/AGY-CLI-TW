@@ -97,6 +97,15 @@ $newUiCases = @(
     @('Color Scheme     Terminal', '色彩方案           終端機'),
     @('Color Scheme     Light', '色彩方案          淺色'),
     @('Color Scheme     Dark', '色彩方案         深色'),
+    @('terminal', '終端機'),
+    @('light', '淺色'),
+    @('dark (current)', '深色（目前）'),
+    @('solarized light', 'Solarized 淺色'),
+    @('solarized dark', 'Solarized 深色'),
+    @('colorblind-friendly light', '色盲友善淺色'),
+    @('colorblind-friendly dark', '色盲友善深色'),
+    @('tokyo night', '東京夜色'),
+    @('Keyboard: ↑/↓ Navigate Enter Save Esc Cancel', '鍵盤：↑/↓ 導覽 Enter 儲存 Esc 取消'),
     @("Follows the terminal's background: draws with Color Scheme     Light while it is light and Color Scheme     Dark while it is dark, and switches when the terminal's theme does.", '依終端機背景切換：背景為淺色時使用淺色主題，背景為深色時使用深色主題，並隨終端機主題自動切換。'),
     @("The scheme to draw with while the terminal's background is dark: a dark scheme, or terminal for the terminal's own colors.", '終端機背景為深色時使用的主題：深色主題，或使用終端機本身的色彩。'),
     @("The scheme to draw with while the terminal's background is light: a light scheme, or terminal for the terminal's own colors.", '終端機背景為淺色時使用的主題：淺色主題，或使用終端機本身的色彩。'),
@@ -106,6 +115,17 @@ $newUiCases = @(
     @('Select the CLI color scheme', '選擇 CLI 色彩方案'),
     @('Unknown color scheme %q (available: %s)', '未知色彩方案 %q（可用選項：%s）'),
     @('Exited /theme command', '已結束 /theme 指令'),
+    @('> you: add a greeting function', '> 你：新增問候函式'),
+    @("Here's the change:", '變更內容如下：'),
+    @('Thought Process', '思考過程'),
+    @("I need to add a greeting function. I'll use fmt.Printf.", '我需要新增問候函式。我會使用 fmt.Printf。'),
+    @('tool: write_file main.go', '工具：write_file main.go'),
+    @('task: Implementing greeting', '工作：正在實作問候函式'),
+    @('error: compilation failed', '錯誤：編譯失敗'),
+    @('warning: deprecation warning', '警告：棄用警告'),
+    @('link: file:///path/to/main.go', '連結：file:///path/to/main.go'),
+    @('accent: highlighted text', '強調：反白文字'),
+    @('dim: press Enter to continue', '提示：按 Enter 繼續'),
     @('Connecting...', '連線中…'),
     @('Recording', '錄音中'),
     @('Dictation of a prompt', '提示聽寫'),
@@ -149,6 +169,64 @@ $newUiCases = @(
     @('Setup Script', '設定指令碼'),
     @('Clear script', '清除指令碼'),
     @('Project Name', '專案名稱'),
+    @('Search:', '搜尋：'),
+    @('Agent Mode', '代理模式'),
+    @('Animation Speed', '動畫速度'),
+    @('Artifact Review', '產物審查'),
+    @('asks for review', '要求審查'),
+    @('Conversation Picker Grouping', '對話選擇器分組'),
+    @('Copy on Select', '選取時複製'),
+    @('Editor', '編輯器'),
+    @('Enable Telemetry', '啟用遙測'),
+    @('Non-Workspace Access', '非工作區存取'),
+    @('Notifications', '通知'),
+    @('Queued Messages', '佇列訊息'),
+    @('Rendering Mode', '顯示模式'),
+    @('Seasonal Themes', '季節主題'),
+    @('Show Active Tasks', '顯示進行中工作'),
+    @('Show Feedback Survey', '顯示意見調查'),
+    @('Show Tips', '顯示提示'),
+    @('Speed of the running Light animation', '進度燈號動畫的速度。'),
+    @('Speed of the running light animation', '進度燈號動畫的速度。'),
+    @('Preferred editor for viewing artifacts', '檢視產物時使用的偏好編輯器。'),
+    @('Show feedback survey', '顯示意見調查。'),
+    @('Show helpful tips while the agent is generating', '代理產生回覆時顯示實用提示。'),
+    @('Controls whether terminal commands require your approval before running.', '控制終端機指令執行前是否需要你的核准。'),
+    @('Allow agent to access files outside workspace directories', '允許代理存取工作區目錄以外的檔案。'),
+    @('Bell + desktop notification on tool confirmation and agent completion', '工具確認與代理工作完成時，以提示音及桌面通知提醒。'),
+    @('Show seasonal touches, such as a themed banner and spinner, while a seasonal event is on. Your choice lasts until the event ends.', '季節活動期間顯示主題橫幅與載入動畫等季節元素；此選擇會維持至活動結束。'),
+    @('Tool Permission', '工具權限'),
+    @('Use AI Credits', '使用 AI 點數'),
+    @('Verbosity', '詳細程度'),
+    @('Mode', '模式'),
+    @('auto ($EDITOR)', '自動（$EDITOR）'),
+    @('auto · default', '自動 · 預設'),
+    @('default (current)', '預設（目前）'),
+    @('native terminal (inline)', '原生終端機（行內）'),
+    @('Full screen: flicker-free long chats (Shift/Option for native selection).', '全螢幕：長對話不閃爍（使用 Shift/Option 原生選取）。'),
+    @('Native Terminal: preserves Terminal behavior, but may flicker or truncate.', '原生終端機：保留終端機原本行為，但可能閃爍或截斷。'),
+    @('⚠ Terminal "dumb" does not support alt screen', '⚠「dumb」終端機不支援替代螢幕。'),
+    @('Configure how you edit the prompt (default or vim)', '設定提示詞的編輯方式（預設或 Vim）'),
+    @('Configure live voice calls and dictation (/voice).', '設定即時語音通話與聽寫（/voice）。'),
+    @('What /voice alone starts. On dictation, the other Voice Mode settings are hidden; /voice live still starts a call.', '單獨執行 /voice 時啟動的模式。使用聽寫時，其餘語音模式設定會隱藏；仍可用 /voice live 啟動通話。'),
+    @('How the /resume picker organizes conversations. Press ctrl+f in the picker to switch view for one session without changing this.', '設定 /resume 選擇器的對話排列方式。可在選擇器中按 Ctrl+F，為單一工作階段切換檢視而不變更此設定。'),
+    @('Configure when follow-up messages are sent.', '設定後續訊息的傳送時機。'),
+    @('Controls whether Terminal commands require your approval before running.', '控制終端機指令執行前是否需要你的核准。'),
+    @("Use your AI credits for model calls once your plan's quota runs out", '方案配額用盡後，使用 AI 點數進行模型呼叫。'),
+    @("Controls how much detail is shown for the agent's tool calls, commands, and thoughts.", '控制代理工具呼叫、指令與思考內容的詳細程度。'),
+    @("Specifies Agent's behavior when asking for review on artifacts. 'always proceeds': Agent never asks (maximizes autonomy, risk of unsafe content). 'agent decides': Agent decides based on complexity. 'asks for review': Agent always asks for review.", '決定代理要求審查產物時的行為。「一律繼續」：代理不會詢問（自主性最高，但可能增加不安全內容風險）。「由代理決定」：依複雜程度判斷。「要求審查」：代理一律先徵求審查。'),
+    @("When enabled, releasing a mouse text selection copies it to the system clipboard. Only active in alt-screen mode. When disabled, the artifact viewer uses native terminal selection instead. Selections inside the focused prompt stay highlighted for editing (Ctrl+C to copy, Ctrl+X to cut) without auto-copying on release.", '啟用時，放開滑鼠選取後會複製內容到系統剪貼簿。僅在替代螢幕模式中生效；停用時，產物檢視器改用原生終端機選取。提示框內的選取內容會保留反白供編輯（Ctrl+C 複製、Ctrl+X 剪下），放開滑鼠時不會自動複製。'),
+    @('Warning:', '警告：'),
+    @("'auto' mode unavailable:", '「自動」模式無法使用：'),
+    @('sandboxing on Windows requires', 'Windows 沙箱功能需要'),
+    @('process security environments are not supported', '不支援處理程序安全性環境'),
+    @('The specified module could not be found.', '找不到指定的模組。'),
+    @("'default': standard behavior.", '「預設」：標準行為。'),
+    @("'accept-edits': auto-approve file edits, prompt for commands.", '「accept-edits」：自動核准檔案編輯，執行指令前仍會提示。'),
+    @("'plan': research and plan without making changes", '「plan」：先研究並擬定計畫，不會變更檔案。'),
+    @('Exited /config command', '已結束 /config 指令'),
+    @('Exited /config command', '已結束 /config 指令'),
+    @('Keyboard: ↑/↓ Navigate  ←/→ Change  Enter Select  Esc Back', '鍵盤：↑/↓ 導覽  ←/→ 變更  Enter 選取  Esc 返回'),
     @('Exit and fix manually', '離開並手動修正'),
     @('Continue with defaults this session', '本工作階段使用預設值繼續'),
     @('Overwrite the file with defaults', '以預設值覆寫檔案'),
@@ -175,10 +253,12 @@ $newUiCases = @(
     @('Terminal', '終端機'),
     @('Light', '淺色'),
     @('Dark', '深色'),
+    @('auto-copying', '自動複製'),
     @('Solarized Light', 'Solarized 淺色'),
     @('Solarized Dark', 'Solarized 深色'),
     @('Colorblind-friendly Light', '色盲友善淺色'),
     @('Colorblind-friendly Dark', '色盲友善深色')
+    , @('Auto is now the default agent mode', '自動模式現為預設代理模式')
 )
 
 $translatorType = [AgyPtyProxy].GetNestedType('VtTranslator', [Reflection.BindingFlags]'NonPublic')
@@ -187,11 +267,35 @@ $translator = [Activator]::CreateInstance($translatorType, [Reflection.BindingFl
 $sourceLines = @($cases | ForEach-Object { $_[0] }) + @($shortcuts | ForEach-Object { $_[0] }) + @($newUiCases | ForEach-Object { $_[0] }) + @(
     'Type / to see available commands',
     'Keyboard: ↑/↓ Navigate · ←/→ Switch View esc Close',
-    'C:\Users\Example\workspace'
+    'highlighted',
+    'C:\Users\Example\workspace',
+    'Color Scheme     dark',
+    '    terminal',
+    '    light',
+    '  > dark',
+    'How the /resume picker organizes conversations.',
+    'When enabled, releasing a mouse text selection copies it to the system',
+    "Warning: 'auto' mode unavailable: sandboxing on Windows requires Windows 11 24H2 or later with the August 2026 or later update: process security environments are not supported: The specified module could not be found.",
+    "'accept-edits': auto-approve file edits, prompt for commands.",
+    "'accept-edits': auto-approve file edits, prompt",
+    'for commands.',
+    'Controls how much detail is shown for the agent''s tool calls, commands',
+    'Show active subagents',
+    'When toggled on, Antigravity CLI collects usage data',
+    'switch view for one session without changing this.',
+    'copying on release.'
+    , "Specifies Agent's behavior when asking for review on artifacts. 'always"
+    , "proceeds': Agent never asks"
+    , 'always asks for review.'
+    , 'thoughts.'
+    , 'performance and features'
+    , 'event is on. Your choice lasts until the event ends.'
 )
 $esc = [char]27
 $ansiThemeRow = [string]$esc + '[1mColor Scheme' + [string]$esc + '[0m     ' + [string]$esc + '[1mDark' + [string]$esc + '[0m'
 $sourceLines += $ansiThemeRow
+$ansiThemeOption = [string]$esc + '[1m    terminal' + [string]$esc + '[0m'
+$sourceLines += $ansiThemeOption
 $ansiFooter = [string]$esc + '[1m↑/↓ Navigate · enter' + [string]$esc + '[0m ' + [string]$esc + '[1mSelect · tab Complete' + [string]$esc + '[0m'
 $sourceLines += $ansiFooter
 $ansiMoreRow = [string]$esc + '[1m↓ 45 more' + [string]$esc + '[0m'
@@ -207,11 +311,40 @@ foreach ($case in @($cases) + @($shortcuts) + @($newUiCases)) {
         throw "Missing translation for '$($case[0])'; expected '$($case[1])'.`n$output"
     }
 }
-foreach ($expected in @('輸入 / 查看可用指令', '鍵盤：↑/↓ 導覽 · ←/→ 切換檢視 Esc 關閉', 'C:\Users\Example\workspace')) {
+foreach ($expected in @('輸入 / 查看可用指令', '鍵盤：↑/↓ 導覽 · ←/→ 切換檢視 Esc 關閉', 'highlighted', 'C:\Users\Example\workspace')) {
     if (-not $output.Contains($expected)) { throw "Missing expected UI output: $expected`n$output" }
+}
+foreach ($expected in @(
+    '色彩方案     深色',
+    '    終端機',
+    '    淺色',
+    '  > 深色',
+    '設定 /resume 選擇器的對話排列；按 Ctrl+F 可切換單一工作階段檢視。',
+    '啟用時，放開滑鼠選取會複製到剪貼簿；停用時採用終端機原生選取；提示框內可用 Ctrl+C／Ctrl+X 編輯。',
+    'Windows 11 24H2 或更新版本',
+    '並安裝 2026 年 8 月或更新版本',
+    '不支援處理程序安全性環境',
+    '找不到指定的模組。',
+    '「accept-edits」：自動核准檔案編輯，執行指令前仍會提示。'
+    , '控制代理工具呼叫、指令與思考內容的詳細程度。'
+    , '在輸入框下方顯示作用中的子代理與背景工作。'
+    , '切換單一工作階段的檢視，且不會變更此設定。'
+    , '複製。'
+    , '設定代理審查產物時的行為。'
+    , '：「一律繼續」：代理不會詢問'
+    , '一律要求審查.'
+    , '思考內容的詳細程度。'
+    , '啟用時，Antigravity CLI 會收集使用資料，協助 Google 改善'
+    , '效能與功能。'
+    , '此選擇會維持至活動結束。'
+)) {
+    if (-not $output.Contains($expected)) { throw "Missing config/theme UI translation: $expected`n$output" }
 }
 if (-not $output.Contains(([string]$esc + '[1m色彩方案' + [string]$esc + '[0m     ' + [string]$esc + '[1m深色' + [string]$esc + '[0m'))) {
     throw "Missing ANSI-segmented color scheme translation.`n$output"
+}
+if (-not $output.Contains(([string]$esc + '[1m    終端機' + [string]$esc + '[0m'))) {
+    throw "Missing ANSI-segmented standalone theme option translation.`n$output"
 }
 if (-not $output.Contains(([string]$esc + '[1m↑/↓ 導覽 · Enter' + [string]$esc + '[0m ' + [string]$esc + '[1m選取 · Tab 自動完成' + [string]$esc + '[0m'))) {
     throw "Missing ANSI-segmented autocomplete footer translation.`n$output"
