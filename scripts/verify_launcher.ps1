@@ -91,19 +91,95 @@ $shortcuts = @(
     @('Select and copy text', '選取並複製文字')
 )
 
+# Newly observed fixed UI strings in CLI 1.5.19-1.5.25.
+$newUiCases = @(
+    @('Color Scheme     Adaptive', '色彩方案         自動適應'),
+    @('Color Scheme     Terminal', '色彩方案           終端機'),
+    @('Color Scheme     Light', '色彩方案          淺色'),
+    @('Color Scheme     Dark', '色彩方案         深色'),
+    @("Follows the terminal's background: draws with Color Scheme     Light while it is light and Color Scheme     Dark while it is dark, and switches when the terminal's theme does.", '依終端機背景切換：背景為淺色時使用淺色主題，背景為深色時使用深色主題，並隨終端機主題自動切換。'),
+    @("The scheme to draw with while the terminal's background is dark: a dark scheme, or terminal for the terminal's own colors.", '終端機背景為深色時使用的主題：深色主題，或使用終端機本身的色彩。'),
+    @("The scheme to draw with while the terminal's background is light: a light scheme, or terminal for the terminal's own colors.", '終端機背景為淺色時使用的主題：淺色主題，或使用終端機本身的色彩。'),
+    @('Only applies when Color Scheme is adaptive.', '僅適用於色彩方案設為「自動適應」時。'),
+    @('Color scheme set to %s', '色彩方案已設為 %s'),
+    @('Choose your color scheme:', '選擇色彩方案：'),
+    @('Select the CLI color scheme', '選擇 CLI 色彩方案'),
+    @('Unknown color scheme %q (available: %s)', '未知色彩方案 %q（可用選項：%s）'),
+    @('Exited /theme command', '已結束 /theme 指令'),
+    @('Connecting...', '連線中…'),
+    @('Recording', '錄音中'),
+    @('Dictation of a prompt', '提示聽寫'),
+    @('Talk with the agent by voice (/voice live) or dictate a prompt (/voice dictate). /record always dictates.', '以語音與代理交談（/voice live）或聽寫提示（/voice dictate）。/record 一律使用聽寫。'),
+    @('No prompt available', '目前沒有可用提示'),
+    @('no prompt available', '目前沒有可用提示'),
+    @('esc to discard', 'Esc 捨棄'),
+    @('Finishing up...', '正在完成…'),
+    @('Tab to expand', 'Tab 展開'),
+    @('ctrl+o to collapse', 'Ctrl+O 收合'),
+    @('F6 mute', 'F6 靜音'),
+    @('esc hang up', 'Esc 結束通話'),
+    @('Started voice chat', '語音通話已開始'),
+    @('Stopped voice chat', '語音通話已結束'),
+    @('Voice transcript', '語音逐字稿'),
+    @('Copy transcript', '複製逐字稿'),
+    @('Live', '即時語音'),
+    @('speaking', '正在說話'),
+    @('listening', '正在聆聽'),
+    @('thinking', '思考中'),
+    @('mute', '靜音'),
+    @('hang up', '結束通話'),
+    @('Voice Mode', '語音模式'),
+    @('Dictation', '聽寫'),
+    @('Volume', '音量'),
+    @('Full Duplex', '全雙工'),
+    @('Playback Speed', '播放速度'),
+    @('Rewind Conversation (chat only)', '倒回對話（僅限對話紀錄）'),
+    @('Yes, run command again to rewind', '是，再次執行指令並倒回'),
+    @('No user messages to rewind to.', '沒有可倒回的使用者訊息。'),
+    @('prev/next prompt', '上一則／下一則提示'),
+    @('Rewind Conversation', '倒回對話'),
+    @('Enter a project name.', '請輸入專案名稱。'),
+    @('Enter project name...', '輸入專案名稱…'),
+    @('Loading projects...', '正在載入專案…'),
+    @('Setup Script', '設定指令碼'),
+    @('Clear script', '清除指令碼'),
+    @('Project Name', '專案名稱'),
+    @('Exit and fix manually', '離開並手動修正'),
+    @('Continue with defaults this session', '本工作階段使用預設值繼續'),
+    @('Overwrite the file with defaults', '以預設值覆寫檔案'),
+    @('Setup script must be valid UTF-8.', '設定指令碼必須是有效的 UTF-8。'),
+    @('setup script must be at most 64 KiB', '設定指令碼大小不得超過 64 KiB'),
+    @('Setup Script must be at most 64 KiB.', '設定指令碼大小不得超過 64 KiB。'),
+    @('Clear Filter', '清除篩選'),
+    @('Keep Editing', '繼續編輯'),
+    @('Clear Search', '清除搜尋'),
+    @('Transcript', '逐字稿'),
+    @('Adaptive', '自動適應'),
+    @('Terminal', '終端機'),
+    @('Light', '淺色'),
+    @('Dark', '深色'),
+    @('Solarized Light', 'Solarized 淺色'),
+    @('Solarized Dark', 'Solarized 深色'),
+    @('Colorblind-friendly Light', '色盲友善淺色'),
+    @('Colorblind-friendly Dark', '色盲友善深色')
+)
+
 $translatorType = [AgyPtyProxy].GetNestedType('VtTranslator', [Reflection.BindingFlags]'NonPublic')
 $stream = [IO.MemoryStream]::new()
 $translator = [Activator]::CreateInstance($translatorType, [Reflection.BindingFlags]'Instance,Public,NonPublic', $null, [object[]]@($stream), $null)
-$sourceLines = @($cases | ForEach-Object { $_[0] }) + @($shortcuts | ForEach-Object { $_[0] }) + @(
+$sourceLines = @($cases | ForEach-Object { $_[0] }) + @($shortcuts | ForEach-Object { $_[0] }) + @($newUiCases | ForEach-Object { $_[0] }) + @(
     'Type / to see available commands',
     'Keyboard: ↑/↓ Navigate · ←/→ Switch View esc Close',
     'C:\Users\Example\workspace'
 )
+$esc = [char]27
+$ansiThemeRow = [string]$esc + '[1mColor Scheme' + [string]$esc + '[0m     ' + [string]$esc + '[1mDark' + [string]$esc + '[0m'
+$sourceLines += $ansiThemeRow
 $input = (($sourceLines -join "`n") + "`n").ToCharArray()
 $translatorType.GetMethod('Process').Invoke($translator, @($input, $input.Length))
 $output = [Text.Encoding]::UTF8.GetString($stream.ToArray())
 
-foreach ($case in @($cases) + @($shortcuts)) {
+foreach ($case in @($cases) + @($shortcuts) + @($newUiCases)) {
     if (-not $output.Contains($case[1])) {
         throw "Missing translation for '$($case[0])'; expected '$($case[1])'.`n$output"
     }
@@ -111,5 +187,8 @@ foreach ($case in @($cases) + @($shortcuts)) {
 foreach ($expected in @('輸入 / 查看可用指令', '鍵盤：↑/↓ 導覽 · ←/→ 切換檢視 esc 關閉', 'C:\Users\Example\workspace')) {
     if (-not $output.Contains($expected)) { throw "Missing expected UI output: $expected`n$output" }
 }
+if (-not $output.Contains(([string]$esc + '[1m色彩方案' + [string]$esc + '[0m     ' + [string]$esc + '[1m深色' + [string]$esc + '[0m'))) {
+    throw "Missing ANSI-segmented color scheme translation.`n$output"
+}
 
-Write-Host 'PASS: launcher maps all 49 command descriptions, 27 shortcut descriptions, and UI footer samples.'
+Write-Host 'PASS: launcher maps 49 command descriptions, 27 shortcut descriptions, and new 1.5.19-1.5.25 UI samples.'
