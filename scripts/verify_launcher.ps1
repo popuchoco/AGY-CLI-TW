@@ -122,6 +122,11 @@ $newUiCases = @(
     @('Stopped voice chat', '語音通話已結束'),
     @('Voice transcript', '語音逐字稿'),
     @('Copy transcript', '複製逐字稿'),
+    @('↑/↓ Navigate · enter Select · tab Complete', '↑/↓ 導覽 · Enter 選取 · Tab 自動完成'),
+    @('enter Select', 'Enter 選取'),
+    @('tab Complete', 'Tab 自動完成'),
+    @('esc to cancel', 'Esc 取消'),
+    @('↓ 45 more', '↓ 另有 45 項'),
     @('Live', '即時語音'),
     @('speaking', '正在說話'),
     @('listening', '正在聆聽'),
@@ -187,6 +192,12 @@ $sourceLines = @($cases | ForEach-Object { $_[0] }) + @($shortcuts | ForEach-Obj
 $esc = [char]27
 $ansiThemeRow = [string]$esc + '[1mColor Scheme' + [string]$esc + '[0m     ' + [string]$esc + '[1mDark' + [string]$esc + '[0m'
 $sourceLines += $ansiThemeRow
+$ansiFooter = [string]$esc + '[1m↑/↓ Navigate · enter' + [string]$esc + '[0m ' + [string]$esc + '[1mSelect · tab Complete' + [string]$esc + '[0m'
+$sourceLines += $ansiFooter
+$ansiMoreRow = [string]$esc + '[1m↓ 45 more' + [string]$esc + '[0m'
+$sourceLines += $ansiMoreRow
+$ansiCancel = [string]$esc + '[1mesc' + [string]$esc + '[0m to cancel'
+$sourceLines += $ansiCancel
 $input = (($sourceLines -join "`n") + "`n").ToCharArray()
 $translatorType.GetMethod('Process').Invoke($translator, @($input, $input.Length))
 $output = [Text.Encoding]::UTF8.GetString($stream.ToArray())
@@ -196,11 +207,20 @@ foreach ($case in @($cases) + @($shortcuts) + @($newUiCases)) {
         throw "Missing translation for '$($case[0])'; expected '$($case[1])'.`n$output"
     }
 }
-foreach ($expected in @('輸入 / 查看可用指令', '鍵盤：↑/↓ 導覽 · ←/→ 切換檢視 esc 關閉', 'C:\Users\Example\workspace')) {
+foreach ($expected in @('輸入 / 查看可用指令', '鍵盤：↑/↓ 導覽 · ←/→ 切換檢視 Esc 關閉', 'C:\Users\Example\workspace')) {
     if (-not $output.Contains($expected)) { throw "Missing expected UI output: $expected`n$output" }
 }
 if (-not $output.Contains(([string]$esc + '[1m色彩方案' + [string]$esc + '[0m     ' + [string]$esc + '[1m深色' + [string]$esc + '[0m'))) {
     throw "Missing ANSI-segmented color scheme translation.`n$output"
+}
+if (-not $output.Contains(([string]$esc + '[1m↑/↓ 導覽 · Enter' + [string]$esc + '[0m ' + [string]$esc + '[1m選取 · Tab 自動完成' + [string]$esc + '[0m'))) {
+    throw "Missing ANSI-segmented autocomplete footer translation.`n$output"
+}
+if (-not $output.Contains(([string]$esc + '[1m↓ 另有 45 項' + [string]$esc + '[0m'))) {
+    throw "Missing ANSI-segmented more-items translation.`n$output"
+}
+if (-not $output.Contains(([string]$esc + '[1mEsc' + [string]$esc + '[0m 取消'))) {
+    throw "Missing ANSI-segmented cancel footer translation.`n$output"
 }
 
 Write-Host 'PASS: launcher maps 49 command descriptions, 27 shortcut descriptions, and new 1.5.19-1.5.25 UI samples.'

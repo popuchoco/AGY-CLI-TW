@@ -40,7 +40,7 @@ flowchart LR
 | 驗證項目 | 命令 | 主要檢查 |
 | --- | --- | --- |
 | Windows 安裝器與狀態列 | `.\scripts\verify.ps1` | 安裝、重裝、設定保存／還原、JSON 錯誤、CJK 欄寬 |
-| Windows ConPTY／翻譯映射 | `.\scripts\verify_launcher.ps1` | C# 編譯、ConPTY 探測、49 個既有指令說明、27 個快速鍵及 1.5.19–1.5.25 新增固定字串樣本 |
+| Windows ConPTY／翻譯映射 | `.\scripts\verify_launcher.ps1` | C# 編譯、ConPTY 探測、49 個既有指令說明、27 個快速鍵、新版固定字串樣本及 ANSI 分段選單提示 |
 | Unix/macOS 安裝器與狀態列 | `python3 scripts/verify_unix.py` | 狀態合併、實際執行設定中的 `statusLine.command`、JSON stdin、空白路徑、解除安裝 |
 | Windows Python 啟動器相容性（可用時） | `py -3 scripts/verify_unix.py` | 驗證 Python launcher 執行同一套 Unix 管理測試 |
 | 狀態列視覺預覽 | `.\scripts\render-preview.ps1` | 輸出 `docs/images/statusline-zh-tw.png` 供人工檢視 |

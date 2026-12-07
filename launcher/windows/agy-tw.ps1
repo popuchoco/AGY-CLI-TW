@@ -282,6 +282,10 @@ public static class AgyPtyProxy
         new KeyValuePair<string,string>("How to write and run a dynamic workflow script with the `run_workflow` tool:", "如何使用 `run_workflow` 工具撰寫並執行動態工作流程指令碼："),
         new KeyValuePair<string,string>("(Preview & Quota Heavy) Run a swarm: several agents working in parallel on", "（預覽／配額消耗較高）執行 Swarm 多代理並行工作…"),
         new KeyValuePair<string,string>(" (←/→ or tab to cycle)", "（←/→ 或按 Tab 切換）"),
+        new KeyValuePair<string,string>("↑/↓ Navigate · enter Select · tab Complete", "↑/↓ 導覽 · Enter 選取 · Tab 自動完成"),
+        new KeyValuePair<string,string>("enter Select", "Enter 選取"),
+        new KeyValuePair<string,string>("tab Complete", "Tab 自動完成"),
+        new KeyValuePair<string,string>("esc to cancel", "Esc 取消"),
         new KeyValuePair<string,string>("Keyboard: ", "鍵盤："),
         new KeyValuePair<string,string>(" · ", " · "),
         new KeyValuePair<string,string>("and executes commands", "並執行指令"),
@@ -359,6 +363,14 @@ public static class AgyPtyProxy
                 value = value.Replace(pair.Key, pair.Value);
             foreach (var pair in TruncatedRowMaps)
                 value = Regex.Replace(value, Regex.Escape(pair.Key) + @"[^\r\n]*", pair.Value);
+            value = Regex.Replace(value, @"([↑↓])\s+(\d+) more\b", "$1 另有 $2 項");
+            value = Regex.Replace(value, @"\b(\d+) more\b", "$1 項");
+            value = Regex.Replace(value, @"\bSelect\b", "選取");
+            value = Regex.Replace(value, @"\bComplete\b", "自動完成");
+            value = Regex.Replace(value, @"\benter\b", "Enter");
+            value = Regex.Replace(value, @"\btab\b", "Tab");
+            value = Regex.Replace(value, @"\besc\b", "Esc");
+            value = Regex.Replace(value, @"\bto cancel\b", "取消");
             value = Regex.Replace(value, @"\band\b", "並");
             value = Regex.Replace(value, @"\[(\d+)-(\d+) of (\d+) items\]", "[第 $1–$2 項，共 $3 項]");
             string trimmed = value.Trim();
